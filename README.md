@@ -122,13 +122,7 @@ src/
 
 ## Deployment to GitHub Pages
 
-The repository's `homepage` is configured for GitHub Pages. To publish manually:
-
-```bash
-npm run deploy
-```
-
-In repository **Settings → Pages**, select the `gh-pages` branch as the publishing source. Pull requests and pushes to `main` run the build check in GitHub Actions.
+GitHub Actions builds and deploys the app when changes are pushed to `main`. Pull requests run the build check without deploying. In repository **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
 
 ---
 
