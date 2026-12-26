@@ -157,11 +157,7 @@ function TransactionList({ transactions, onDelete, onEdit }) {
                             ✏️
                           </button>
                           <button
-                            onClick={() => {
-                              if (window.confirm('Are you sure you want to delete this transaction?')) {
-                                onDelete(transaction.id);
-                              }
-                            }}
+                            onClick={() => onDelete(transaction.id)}
                             className="action-btn delete"
                             title="Delete"
                           >

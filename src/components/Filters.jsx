@@ -13,6 +13,9 @@ function Filters({
   onTypeChange 
 }) {
   const uniqueMonths = getUniqueMonths(transactions);
+  const availableMonths = selectedMonth !== 'all' && !uniqueMonths.includes(selectedMonth)
+    ? [selectedMonth, ...uniqueMonths]
+    : uniqueMonths;
   const categories = selectedType === 'income' ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
 
   return (
@@ -40,7 +43,7 @@ function Filters({
           className="filter-select"
         >
           <option value="all">All Months</option>
-          {uniqueMonths.map((month) => (
+          {availableMonths.map((month) => (
             <option key={month} value={month}>
               {getMonthYear(`${month}-01`)}
             </option>

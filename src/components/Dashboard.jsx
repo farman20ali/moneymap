@@ -2,7 +2,7 @@ import React from 'react';
 import { formatCurrency, calculateTotal, calculatePercentageChange, getMonthKey } from '../utils/helpers';
 import './Dashboard.css';
 
-function Dashboard({ transactions }) {
+function Dashboard({ transactions, onStatSelect }) {
   const currentMonth = getMonthKey(new Date().toISOString());
   const lastMonth = new Date();
   lastMonth.setMonth(lastMonth.getMonth() - 1);
@@ -34,52 +34,64 @@ function Dashboard({ transactions }) {
       value: formatCurrency(balance),
       change: null,
       icon: '💰',
-      className: balance >= 0 ? 'positive' : 'negative'
+      className: balance >= 0 ? 'positive' : 'negative',
+      filter: { month: 'all', type: 'all' }
     },
     {
       title: 'This Month Income',
       value: formatCurrency(currentMonthIncome),
       change: incomeChange,
       icon: '📈',
-      className: 'income'
+      className: 'income',
+      filter: { month: currentMonth, type: 'income' }
     },
     {
       title: 'This Month Expense',
       value: formatCurrency(currentMonthExpense),
       change: expenseChange,
       icon: '📉',
-      className: 'expense'
+      className: 'expense',
+      filter: { month: currentMonth, type: 'expense' }
     },
     {
       title: 'This Month Net',
       value: formatCurrency(currentMonthBalance),
       change: null,
       icon: '📊',
-      className: currentMonthBalance >= 0 ? 'positive' : 'negative'
+      className: currentMonthBalance >= 0 ? 'positive' : 'negative',
+      filter: { month: currentMonth, type: 'all' }
     }
   ];
 
   return (
     <div className="dashboard">
       <div className="dashboard-header">
-        <h1>Personal Finance Dashboard</h1>
-        <p className="dashboard-subtitle">Track your income, expenses, and savings</p>
+        <p className="dashboard-eyebrow">MONEYMAP <span>·</span> PERSONAL FINANCE</p>
+        <h1>Your money, in focus</h1>
+        <p className="dashboard-subtitle">Track income, spending, and savings in one place.</p>
       </div>
 
       <div className="stats-grid">
-        {stats.map((stat, index) => (
-          <div key={index} className={`stat-card ${stat.className}`}>
-            <div className="stat-icon">{stat.icon}</div>
-            <div className="stat-content">
-              <p className="stat-title">{stat.title}</p>
-              <p className="stat-value">{stat.value}</p>
+        {stats.map(stat => (
+          <button
+            key={stat.title}
+            type="button"
+            className={`stat-card ${stat.className}`}
+            onClick={() => onStatSelect(stat.filter)}
+            aria-label={`${stat.title}: ${stat.value}. View matching transactions.`}
+          >
+            <span className="stat-icon">{stat.icon}</span>
+            <span className="stat-content">
+              <span className="stat-title">{stat.title}</span>
+              <span className="stat-value">{stat.value}</span>
               {stat.change !== null && (
-                <p className={`stat-change ${stat.change >= 0 ? 'positive' : 'negative'}`}>
+                <span className={`stat-change ${stat.change >= 0 ? 'positive' : 'negative'}`}>
                   {stat.change >= 0 ? '↑' : '↓'} {Math.abs(stat.change).toFixed(1)}% from last month
-                </p>
+                </span>
               )}
-            </div>
-          </div>
+              <span className="stat-action">View transactions <span aria-hidden="true">→</span></span>
+            </span>
+          </button>
         ))}
       </div>
 

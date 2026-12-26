@@ -1,20 +1,21 @@
-# 📊 Personal Finance Dashboard
+# MoneyMap
 
-A modern, feature-rich personal finance tracker built with React and Recharts. Track your income, expenses, visualize spending patterns, and manage your budget—all without needing a backend. Data is stored locally in your browser for privacy and convenience.
+A privacy-first personal finance dashboard built with React. Track income and expenses, explore spending charts, and keep your financial data in your browser without creating an account or connecting a bank.
 
-![Finance Dashboard](https://img.shields.io/badge/React-18.2.0-blue) ![License](https://img.shields.io/badge/license-MIT-green)
+![React](https://img.shields.io/badge/React-18.2.0-blue)
 
 ---
 
-## ✨ Features
+## Features
 
-### 🎯 Core Functionality
+### Transactions
 - **Income & Expense Tracking**: Add, edit, and delete transactions with ease
 - **Rich Transaction Details**: Amount, category, date, notes, and recurring flag
 - **Smart Filtering**: Filter by month, category, or transaction type
 - **Persistent Storage**: All data stored in browser localStorage (no backend needed)
+- **Udhar Book**: Track money lent or borrowed, due dates, partial repayments, and outstanding balances
 
-### 📈 Advanced Features
+### Insights and data
 - **Interactive Charts**: 
   - Pie charts showing category distribution
   - Bar charts for monthly income vs expenses comparison
@@ -28,21 +29,18 @@ A modern, feature-rich personal finance tracker built with React and Recharts. T
   
 - **Data Management**:
   - Export data to CSV format
-  - Import/Export JSON backup
-  - Clear all data option
+  - Import and export a JSON backup of transactions and lending records
+  - Delete transactions with a confirmation prompt
   
 - **Professional UI**:
-  - Modern gradient design
+  - Clean, responsive dashboard with dark mode
   - Responsive mobile-first layout
   - Smooth animations and transitions
   - Color-coded transaction types
 
-### 🔮 Future-Ready Architecture
-The app is designed with a **middleware pattern** that makes it easy to swap localStorage with API endpoints when you need a backend. All data operations are centralized in utility functions, making the transition seamless.
-
 ---
 
-## 🚀 Quick Start
+## Run locally
 
 ### Prerequisites
 - Node.js (v14 or higher)
@@ -50,9 +48,10 @@ The app is designed with a **middleware pattern** that makes it easy to swap loc
 
 ### Installation
 
-1. **Clone or download the repository**
+1. **Clone the repository**
 ```bash
-cd finance-manager
+git clone https://github.com/farman20ali/moneymap.git
+cd moneymap
 ```
 
 2. **Install dependencies**
@@ -65,7 +64,9 @@ npm install
 npm start
 ```
 
-The app will open at `http://localhost:3000`
+Open `http://localhost:3000` in your browser.
+
+Create a production build with `npm run build`.
 
 ---
 
@@ -74,23 +75,20 @@ The app will open at `http://localhost:3000`
 ```
 src/
 ├── components/
-│   ├── AddTransactionForm.jsx    # Form to add income/expense
-│   ├── AddTransactionForm.css
-│   ├── TransactionList.jsx       # Display & manage transactions
-│   ├── TransactionList.css
-│   ├── Filters.jsx                # Filter controls
-│   ├── Filters.css
-│   ├── Dashboard.jsx              # Stats dashboard
-│   ├── Dashboard.css
-│   ├── PieChartView.jsx          # Category distribution chart
-│   ├── PieChartView.css
-│   ├── BarChartView.jsx          # Monthly comparison chart
-│   └── BarChartView.css
+│   ├── AddTransactionForm.jsx
+│   ├── ConfirmDialog.jsx
+│   ├── Dashboard.jsx
+│   ├── Filters.jsx
+│   ├── LendingLedger.jsx
+│   ├── Toast.jsx
+│   ├── TransactionList.jsx
+│   └── chart components
 ├── hooks/
-│   └── useLocalStorage.js         # Custom hook for localStorage
+│   └── useLocalStorage.js
 ├── utils/
-│   ├── categories.js              # Category definitions
-│   └── helpers.js                 # Utility functions
+│   ├── categories.js
+│   ├── helpers.js
+│   └── lending.js
 ├── App.jsx                        # Main app component
 ├── App.css
 ├── index.js
@@ -122,41 +120,22 @@ src/
 
 ---
 
-## 🌐 Deployment to GitHub Pages
+## Deployment to GitHub Pages
 
-### Step 1: Update package.json
+The repository's `homepage` is configured for GitHub Pages. To publish manually:
 
-Edit the `homepage` field in `package.json`:
-```json
-"homepage": "https://your-github-username.github.io/your-repo-name"
-```
-
-### Step 2: Build and Deploy
-
-Run the following commands:
 ```bash
-# Build the production version
-npm run build
-
-# Deploy to GitHub Pages
 npm run deploy
 ```
 
-### Step 3: Enable GitHub Pages
-
-1. Go to your repository on GitHub
-2. Navigate to **Settings** → **Pages**
-3. Under **Source**, select the `gh-pages` branch
-4. Click **Save**
-
-Your app will be live at `https://your-github-username.github.io/your-repo-name/`
+In repository **Settings → Pages**, select the `gh-pages` branch as the publishing source. Pull requests and pushes to `main` run the build check in GitHub Actions.
 
 ---
 
 ## 💾 Data Storage
 
-### LocalStorage
-All transaction data is stored in your browser's localStorage. This means:
+### Browser storage
+Transactions, lending records, repayment history, and the selected theme are stored in this browser's localStorage. This means:
 - ✅ No backend or database needed
 - ✅ Complete privacy - data never leaves your device
 - ✅ Works offline
@@ -164,41 +143,11 @@ All transaction data is stored in your browser's localStorage. This means:
 - ⚠️ Clearing browser data will delete transactions
 
 ### Backup Your Data
-Use the **Export JSON** feature regularly to backup your data. You can later import it using the **Import JSON** button.
+Use **Backup JSON** to download transactions and lending records together, then import that backup in another browser with **Import JSON**. Older JSON transaction-list exports are also supported. Import merges records into the current browser; it does not replace existing data.
 
 ---
 
-## 🔄 Future Backend Integration
-
-The app is architected to easily integrate a backend. Here's how:
-
-### Current LocalStorage Hook:
-```javascript
-// hooks/useLocalStorage.js
-function useLocalStorage(key, defaultValue) {
-  // localStorage logic
-}
-```
-
-### Future API Hook:
-```javascript
-// hooks/useApiStorage.js
-function useApiStorage(endpoint, defaultValue) {
-  // API fetch/post logic
-  // Same interface as useLocalStorage
-}
-```
-
-Simply swap the hook in `App.jsx`:
-```javascript
-// From:
-import useLocalStorage from './hooks/useLocalStorage';
-
-// To:
-import useApiStorage from './hooks/useApiStorage';
-```
-
-All utility functions in `utils/helpers.js` work with any data source.
+There is no account or cloud sync in the current version. Use **Backup JSON** to move your data between browsers or devices. Do not enter bank credentials or sensitive account details in transaction notes.
 
 ---
 
@@ -208,7 +157,7 @@ All utility functions in `utils/helpers.js` work with any data source.
 - **Recharts**: Powerful charting library
 - **LocalStorage API**: Client-side data persistence
 - **CSS3**: Modern styling with gradients and animations
-- **gh-pages**: Automated GitHub Pages deployment
+- **gh-pages**: GitHub Pages deployment
 
 ---
 
@@ -240,13 +189,13 @@ Based on market research of popular finance apps:
 
 ## 🤝 Contributing
 
-This is a solo project, but feel free to fork and customize it for your needs!
+Contributions are welcome via pull requests.
 
 ---
 
 ## 📄 License
 
-MIT License - feel free to use this project for personal or commercial purposes.
+There is currently no `LICENSE` file in this repository.
 
 ---
 
@@ -284,6 +233,6 @@ For issues or questions:
 
 ---
 
-**Built with ❤️ using React and Recharts**
+**Built with React and Recharts**
 
 *Start tracking your finances today! 💰📊*

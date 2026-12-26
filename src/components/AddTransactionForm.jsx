@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from '../utils/categories';
 import './AddTransactionForm.css';
 
-function AddTransactionForm({ onAdd }) {
+function AddTransactionForm({ onAdd, onNotify }) {
   const [formData, setFormData] = useState({
     type: 'expense',
     amount: '',
@@ -34,7 +34,7 @@ function AddTransactionForm({ onAdd }) {
     e.preventDefault();
     
     if (!formData.amount || parseFloat(formData.amount) <= 0) {
-      alert('Please enter a valid amount');
+      onNotify('Enter an amount greater than zero.', 'error');
       return;
     }
 
